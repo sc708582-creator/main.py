@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ServeNova Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Restaurant operations SaaS</p>
+        <h1>ServeNova Console</h1>
+        <p>Run multi-branch dining room, kitchen, reservations, and inventory from one role-aware workspace.</p>
+      </div>
+      <div class="session-card">
+        <label>Role
+          <select id="role-select">
+            <option value="owner">Owner</option>
+            <option value="captain">Captain</option>
+            <option value="cashier">Cashier</option>
+            <option value="kitchen_staff">Kitchen Staff</option>
+          </select>
+        </label>
+        <label>Branch <select id="branch-select"></select></label>
+        <button id="refresh">Refresh data</button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="quick-nav" aria-label="Console sections">
+        <a href="#orders-panel">Orders</a>
+        <a href="#tables-panel">Tables</a>
+        <a href="#inventory-panel">Inventory</a>
+        <a href="#procurement-panel">Procurement</a>
+        <a href="#customers-panel">Customers</a>
+        <a href="#report-panel">Reports</a>
+      </nav>
+      <section class="identity" id="identity" aria-label="Current session"></section>
+      <section class="grid metrics" id="metrics" aria-label="Dashboard metrics"></section>
+
+      <section class="panel two-column" id="orders-panel">
+        <div>
+          <h2>Create order</h2>
+          <form id="order-form">
+            <label>Guest name <input name="guest_name" required placeholder="Guest name"></label>
+            <label>Table <select name="table_id" id="table-select"></select></label>
+            <label>Menu item <select name="menu_item_id" id="menu-select"></select></label>
+            <label>Quantity <input name="quantity" type="number" min="1" value="1" required></label>
+            <button type="submit">Send to kitchen</button>
+          </form>
+          <p id="form-message" role="status"></p>
+        </div>
+        <div>
+          <h2>Active orders</h2>
+          <div id="orders" class="stack"></div>
+          <div id="invoice" class="stack invoice-panel"></div>
+        </div>
+      </section>
+
+      <section class="grid content-grid">
+        <article class="panel" id="tables-panel">
+          <h2>Tables</h2>
+          <div id="tables" class="stack"></div>
+        </article>
+        <article class="panel">
+          <h2>Menu</h2>
+          <div id="menu" class="stack"></div>
+        </article>
+        <article class="panel">
+          <h2>Reservations</h2>
+          <div id="reservations" class="stack"></div>
+        </article>
+        <article class="panel" id="inventory-panel">
+          <h2>Inventory</h2>
+          <div id="inventory" class="stack"></div>
+        </article>
+        <article class="panel" id="procurement-panel">
+          <h2>Procurement</h2>
+          <div id="procurement" class="stack"></div>
+        </article>
+        <article class="panel" id="customers-panel">
+          <h2>Customers</h2>
+          <div id="customers" class="stack"></div>
+        </article>
+        <article class="panel" id="report-panel">
+          <h2>Owner report</h2>
+          <div id="report" class="stack"></div>
+        </article>
+        <article class="panel">
+          <h2>Audit trail</h2>
+          <div id="audit" class="stack"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
