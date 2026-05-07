@@ -1,0 +1,9 @@
+[project]
+name = "servenova"
+version = "0.8.0"
+description = "Dependency-free restaurant management SaaS starter"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
